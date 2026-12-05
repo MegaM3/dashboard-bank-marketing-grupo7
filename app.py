@@ -27,7 +27,7 @@ RECALL_META, PRECISION_META = 0.60, 0.25
 CATEGORICAS = ["job", "marital", "education", "poutcome"]
 AZUL, GRIS, ROJO = "#1f3b57", "#9aa5b1", "#c0392b"
 
-st.set_page_config(page_title="Priorización de llamadas - Bank Marketing", page_icon="📞", layout="wide")
+st.set_page_config(page_title="Priorización de llamadas - Bank Marketing", page_icon=":material/support_agent:", layout="wide")
 
 
 def num(x, d=4):
@@ -43,7 +43,7 @@ def miles(n):
 
 
 def pct(x, d=1):
-    return num(100 * x, d) + " %"
+    return num(100 * x, d) + "\u00a0%"
 
 
 # ---------------------------------------------------------------- datos y modelo
@@ -163,7 +163,7 @@ SEGMENTOS = {
 }
 
 # ---------------------------------------------------------------- carga
-st.title("📞 ¿A quién llamar primero? Priorización de clientes para depósitos a plazo")
+st.title("¿A quién llamar primero? Priorización de clientes para depósitos a plazo")
 st.caption("Solemne III · Introducción a la Ciencia de Datos · Grupo 7 · Datos: Bank Marketing (UCI)")
 
 try:
@@ -179,7 +179,7 @@ base = metricas(R["y_te"], R["proba_te"], UMBRAL_MODELO)
 
 # ---------------------------------------------------------------- controles (barra lateral)
 with st.sidebar:
-    st.header("Controles de exploración")
+    st.header(":material/tune: Controles de exploración")
     umbral = st.slider("Umbral de decisión (puntaje mínimo para llamar)", min_value=0.05, max_value=0.95,
                        value=float(round(UMBRAL_MODELO, 4)), step=0.0001, format="%.4f", key="umbral",
                        help=f"El umbral del modelo ({num(UMBRAL_MODELO)}) se eligió en entrenamiento como el de mayor "
@@ -191,8 +191,9 @@ with st.sidebar:
     st.divider()
     st.markdown(f"[Ficha del dataset en UCI]({URL_FICHA})  \n[Cuaderno del análisis (Colab)]({URL_COLAB})")
 
-tab_res, tab_exp, tab_cli, tab_mod = st.tabs(["📌 Resumen", "🔎 Explorar resultados", "🧑 Evaluar un cliente",
-                                              "ℹ️ Modelo y limitaciones"])
+tab_res, tab_exp, tab_cli, tab_mod = st.tabs([":material/dashboard: Resumen", ":material/query_stats: Explorar resultados",
+                                              ":material/person_search: Evaluar un cliente",
+                                              ":material/model_training: Modelo y limitaciones"])
 
 # ---------------------------------------------------------------- 1. Resumen
 with tab_res:
@@ -201,7 +202,7 @@ with tab_res:
         st.subheader("Contexto")
         st.markdown(
             "Un banco portugués ofrece depósitos a plazo mediante campañas de telemarketing: sus ejecutivos "
-            "contactan a miles de clientes, pero solo cerca del **12 %** contrata. Este dashboard apoya al "
+            "contactan a miles de clientes, pero solo cerca del **12\u00a0%** contrata. Este dashboard apoya al "
             "**jefe de marketing** en una decisión concreta: **qué clientes incluir en la lista de llamadas de la "
             "próxima campaña y en qué orden contactarlos**.")
         st.markdown(
@@ -386,7 +387,7 @@ with tab_cli:
                 percentil = float((R["proba_te"] < puntaje).mean())
                 r1, r2, r3 = st.columns(3)
                 r1.metric("Puntaje del cliente", num(puntaje, 3))
-                r2.metric("Recomendación", "Llamar ✅" if puntaje >= umbral else "No priorizar")
+                r2.metric("Recomendación", "Llamar" if puntaje >= umbral else "No priorizar")
                 r3.metric("Supera al", pct(percentil, 0) + " de los clientes")
                 if puntaje >= umbral:
                     st.success(f"El puntaje ({num(puntaje, 3)}) supera el umbral ({num(umbral)}): se recomienda incluirlo "
